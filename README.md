@@ -1,45 +1,111 @@
-# spam-detection
-📌 Project Title: SMS Spam Detection using Logistic Regression and TF-IDF (NLP)
+<!-- Header Banner (Capsule Render - Red Gradient matching your profile) -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:b91c1c,50:991b1b,100:450a0a&height=160&section=header&text=SMS%20Spam%20Detection&fontSize=42&fontColor=ffffff&fontAlignY=45&desc=Logistic%20Regression%20%E2%80%A2%20TF-IDF%20%E2%80%A2%20NLP&descAlignY=70&descSize=16" width="100%" />
+</p>
 
-📍 Overview:
-This project is an end-to-end Natural Language Processing (NLP) solution aimed at detecting whether a given SMS message is spam or ham (not spam). The solution is built using Python, with Scikit-learn for machine learning, Pandas for data handling, and Matplotlib/Seaborn for visualization. This model helps filter out spam messages with high accuracy and provides clear visual insights into which words are most indicative of spam.
+<!-- Centered Subtitle -->
+<h4 align="center">
+  <b>End-to-End Natural Language Processing & Binary Classification Pipeline</b>
+</h4>
 
-📌 Problem Statement:
-Spam messages are a common problem in digital communication. The objective of this project is to create a binary classification model that can automatically detect spam messages using machine learning techniques and understand which terms are most associated with spam.
+<!-- Action & Metric Badges (Matching your flat-square dark/red palette) -->
+<p align="center">
+  <img src="https://img.shields.io/badge/ACCURACY-99.2%25-b91c1c?style=for-the-badge" alt="Accuracy" />
+  <img src="https://img.shields.io/badge/F1--SCORE-%3E0.99-1f2937?style=for-the-badge" alt="F1-Score" />
+  <img src="https://img.shields.io/badge/PYTHON-3.x-b91c1c?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/SCIKIT--LEARN-ML-1f2937?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="Scikit-Learn" />
+</p>
 
-📍 Data Source:
-The dataset used is the classic SMS Spam Collection Dataset, which contains 5,572 labeled SMS messages, categorized into "ham" (legitimate) or "spam" (unwanted). The dataset was preprocessed and loaded using Pandas, with appropriate handling for missing values and renaming of relevant columns.
+<br/>
 
-📍 Approach:
+<!-- Section: Overview -->
+<p>
+  <img src="https://img.shields.io/badge/OVERVIEW-b91c1c?style=for-the-badge" alt="Overview" />
+</p>
 
-Data Preprocessing:
-Removed unnecessary columns and null values.
-Converted categorical labels ("ham" and "spam") into binary format (0 and 1).
-Balanced the dataset by upsampling the minority class (spam) using Scikit-learn's resample to ensure equal representation of both classes in the training data.
-Feature Extraction:
-Used TF-IDF Vectorizer with bi-grams (ngram_range = (1, 2)) and English stop words removed. This helped extract meaningful textual features while reducing noise.
-Model Building:
-Applied Logistic Regression, a lightweight yet powerful linear model, to classify messages.
-The model was trained on the balanced dataset and evaluated using a standard 80-20 train-test split.
-Evaluation Metrics:
-Achieved 99.2% accuracy on the test data.
-Used classification metrics like precision, recall, and F1-score, all of which were above 0.99 for both classes.
-Results show strong generalization and minimal overfitting.
-📍 Message Prediction Function:
-A custom Python function predict_message() was implemented to classify any new message as "Spam" or "Ham" using the trained model and vectorizer pipeline. This function makes the system user-friendly and easily extendable to real-time applications.
+This project is an end-to-end **Natural Language Processing (NLP)** solution designed to classify SMS messages as either **spam** or **ham** (legitimate). Built with Python and Scikit-learn, the pipeline handles class imbalance, extracts meaningful bi-gram textual features using TF-IDF, achieves **99.2% test accuracy**, and provides interpretable visual insights into the exact words driving spam classifications.
 
-📍 Visualization:
+---
 
-Extracted the top 20 most influential words in spam messages based on TF-IDF scores.
-Used Seaborn to create an aesthetically pleasing bar plot showing these top spam words, offering insights into common patterns used in spam messages (e.g., "free", "win", "claim").
-📍 Tools & Libraries Used:
+<!-- Section: Problem Statement & Dataset -->
+<p>
+  <img src="https://img.shields.io/badge/PROBLEM%20%26%20DATASET-b91c1c?style=for-the-badge" alt="Problem and Dataset" />
+</p>
 
-Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, WordCloud
-📍 Outcome:
-This project provided hands-on experience in handling imbalanced datasets, performing text vectorization using TF-IDF, and building an interpretable and accurate binary classification model. The visualization component added explainability to the model’s predictions, which is crucial in real-world applications.
+Spam messages remain a persistent noise and security vector in digital communication. The objective is to build a lightweight, interpretable binary classification model that filters spam automatically while surfacing the linguistic patterns most associated with it.
 
-📍 Future Scope:
+* **Dataset:** Classic *SMS Spam Collection Dataset* (**5,572** labeled messages).
+* **Classes:** `ham` (legitimate, mapped to `0`) and `spam` (unwanted, mapped to `1`).
+* **Handling:** Loaded and preprocessed via Pandas with missing-value removal and column standardization.
 
-Deploy the model using Flask or Streamlit.
-Integrate with messaging platforms for real-time spam detection.
-Experiment with advanced models like Naive Bayes, SVM, or deep learning (e.g., LSTM) for further performance improvements.
+---
+
+<!-- Section: Methodology -->
+<p>
+  <img src="https://img.shields.io/badge/METHODOLOGY%20%26%20PIPELINE-b91c1c?style=for-the-badge" alt="Methodology" />
+</p>
+
+| Stage | Technique / Configuration | Purpose |
+| :--- | :--- | :--- |
+| **Preprocessing** | Null removal, binary encoding (`0`/`1`), `sklearn.utils.resample` | Clean text and balance the minority (`spam`) class via upsampling |
+| **Feature Extraction** | `TfidfVectorizer(ngram_range=(1, 2), stop_words='english')` | Capture unigrams & bi-grams while filtering out low-signal stop words |
+| **Model** | Logistic Regression (80/20 Train–Test Split) | Fast, interpretable linear classifier with strong generalization |
+| **Inference** | Custom `predict_message()` pipeline | Classifies any unseen SMS string as `"Spam"` or `"Ham"` in real time |
+| **Explainability** | TF-IDF score ranking + Seaborn Bar Plot + WordCloud | Visualizes the top 20 spam-indicative terms (e.g., *"free"*, *"win"*, *"claim"*) |
+
+---
+
+<!-- Section: Performance Metrics -->
+<p>
+  <img src="https://img.shields.io/badge/EVALUATION%20RESULTS-b91c1c?style=for-the-badge" alt="Evaluation Results" />
+</p>
+
+Evaluated on the held-out **20% test split**, the model demonstrates minimal overfitting and strong generalization across both classes:
+
+| Metric | Score |
+| :--- | :--- |
+| **Overall Accuracy** | **99.2%** |
+| **Precision (Ham & Spam)** | **> 0.99** |
+| **Recall (Ham & Spam)** | **> 0.99** |
+| **F1-Score (Ham & Spam)** | **> 0.99** |
+
+---
+
+<!-- Section: Tech Stack -->
+<p>
+  <img src="https://img.shields.io/badge/TECH%20STACK-b91c1c?style=for-the-badge" alt="Tech Stack" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-1f2937?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Pandas-1f2937?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/NumPy-1f2937?style=for-the-badge&logo=numpy&logoColor=white" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-1f2937?style=for-the-badge&logo=scikit-learn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Matplotlib-1f2937?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Seaborn-1f2937?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/WordCloud-1f2937?style=for-the-badge" />
+</p>
+
+---
+
+<!-- Section: Future Scope -->
+<p>
+  <img src="https://img.shields.io/badge/FUTURE%20SCOPE-b91c1c?style=for-the-badge" alt="Future Scope" />
+</p>
+
+- [ ] Deploy the inference pipeline as a live web app using **Flask** or **Streamlit**.
+- [ ] Integrate with messaging platforms via webhooks/APIs for real-time spam filtering.
+- [ ] Benchmark against **Naive Bayes**, **SVM**, and deep learning architectures (e.g., **LSTM**).
+
+---
+
+<!-- Footer -->
+<p align="center">
+  <img src="https://img.shields.io/badge/AUTHOR-Shanmukha%20Narayana%20Sarpangala-1f2937?style=for-the-badge" />
+  <a href="https://orcid.org/0009-0008-8446-8618">
+    <img src="https://img.shields.io/badge/ORCID-0009--0008--8446--8618-b91c1c?style=for-the-badge&logo=orcid&logoColor=white" />
+  </a>
+  <a href="https://www.linkedin.com/in/shanmukha-narayana">
+    <img src="https://img.shields.io/badge/LINKEDIN-CONNECT-1f2937?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+</p>
